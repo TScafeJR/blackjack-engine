@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>blackjack-engine</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>blackjack-engine</h1>
+        <p class="lede">
+          The engine and its SQLite hand history, running entirely in this tab. Nothing is sent
+          anywhere; the database is saved in this browser.
+        </p>
+      </header>
+
+      <section aria-labelledby="setup-title" class="panel">
+        <h2 id="setup-title">Simulation</h2>
+        <form id="setup">
+          <div class="field-row">
+            <label>Tables <input name="tables" type="number" min="1" max="50" value="4" required /></label>
+            <label>Rounds per table <input name="rounds" type="number" min="1" max="20000" value="1000" required /></label>
+            <label>Decks <input name="decks" type="number" min="1" max="8" value="6" required /></label>
+            <label>Seed <input name="seed" type="text" inputmode="numeric" placeholder="random" /></label>
+            <label>
+              Dealer
+              <select name="dealerRule">
+                <option value="h17">Hits soft 17</option>
+                <option value="s17">Stands on all 17s</option>
+                <option value="soft_any">Hits every soft hand</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Players at each table</legend>
+            <div class="field-row mix" id="mix"></div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="primary" id="run">Run simulation</button>
+            <span id="status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="results-title" class="panel">
+        <div class="panel-head">
+          <h2 id="results-title">Results</h2>
+          <div class="panel-actions">
+            <button type="button" id="download" disabled>Download .sqlite</button>
+          </div>
+        </div>
+        <p id="results-meta" class="meta"></p>
+        <div id="results"></div>
+      </section>
+
+      <section aria-labelledby="query-title" class="panel">
+        <h2 id="query-title">Query the database</h2>
+        <div class="examples" id="examples" aria-label="Example queries"></div>
+        <textarea id="sql" spellcheck="false" rows="6" aria-label="SQL query"></textarea>
+        <div class="actions">
+          <button type="button" id="run-query" disabled>Run query</button>
+          <span class="hint">⌘/Ctrl + Enter</span>
+        </div>
+        <p id="query-error" class="error" role="alert" hidden></p>
+        <div id="query-results"></div>
+      </section>
+
+      <footer>
+        <button type="button" id="forget" class="destructive" disabled>Forget saved database</button>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
